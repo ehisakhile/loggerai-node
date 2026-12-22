@@ -44,7 +44,7 @@
     "errors",
     "logging"
   ],
-  "homepage": "https://loggerai.uk",
+  "homepage": "https://loggerai.dev",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ehisakhile/loggerai-node.git"
