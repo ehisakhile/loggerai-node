@@ -238,8 +238,21 @@ async function finishUnit(unit, status) {
   })
 }
 
-/** Sends what's waiting. Returns the promise; pass it to waitUntil. */
-async function flush() {
+// Sends still on their way: flush() waits for these too, so awaiting it means
+// everything recorded so far has been delivered, not just the last batch.
+const inflight = new Set()
+
+/** Sends what's waiting, and waits for sends already under way. Returns the promise; pass it to waitUntil. */
+function flush() {
+  const earlier = [...inflight]
+  const sending = send()
+  inflight.add(sending)
+  const done = () => inflight.delete(sending)
+  sending.then(done, done)
+  return Promise.allSettled(earlier).then(() => sending)
+}
+
+async function send() {
   if (!config || !config.enabled) return true
   const parts = {}
   for (const k of Object.keys(pending)) if (pending[k].length) parts[k] = pending[k].splice(0, 1000)
