@@ -14,7 +14,7 @@ const { propagationRule } = require('./propagate')
 const { redact, redactString } = require('./redact')
 const { VERSION } = require('./version')
 
-const DEFAULT_ENDPOINT = 'https://loggerapp.ehigiator.com/api/v1/ingest/batch'
+const DEFAULT_ENDPOINT = 'https://ingest.loggerai.dev/api/v1/ingest/batch'
 const TRACEPARENT = /^[0-9a-f]{2}-([0-9a-f]{32})-([0-9a-f]{16})-[0-9a-f]{2}$/
 const CALLER = /^[A-Za-z0-9][A-Za-z0-9._:/ -]{0,59}$/
 const MAX_SPANS = 200

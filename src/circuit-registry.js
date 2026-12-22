@@ -4,7 +4,7 @@ const { CircuitBreaker } = require('./circuit')
 
 /** One process registry. Explicit sync retains last-known protection if the API is unavailable. */
 class CircuitRegistry {
-  constructor({ key, service = 'app', environment = 'staging', endpoint = 'https://loggerapp.ehigiator.com/api/v1', instanceId = randomUUID() }) {
+  constructor({ key, service = 'app', environment = 'staging', endpoint = 'https://api.loggerai.dev/api/v1', instanceId = randomUUID() }) {
     if (!key || !key.startsWith('sk_')) throw new Error('CircuitRegistry requires a project secret key')
     const url = new URL(endpoint)
     if (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname))) throw new Error('Use HTTPS for the LoggerAI endpoint')

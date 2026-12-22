@@ -15,7 +15,7 @@ const { frames, typeName } = require('./frames')
 const { redact, redactString } = require('./redact')
 const { VERSION } = require('./version')
 
-const DEFAULT_ENDPOINT = 'https://loggerapp.ehigiator.com/api/v1/ingest/batch'
+const DEFAULT_ENDPOINT = 'https://ingest.loggerai.dev/api/v1/ingest/batch'
 const KINDS = ['requests', 'errors', 'logs', 'checks', 'hosts']
 const MAX_BUFFER = 10000 // per kind; beyond this the oldest go
 const MAX_PER_BATCH = 1000 // the server's limit per kind
